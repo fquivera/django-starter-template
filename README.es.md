@@ -37,7 +37,7 @@ Diseñada además con una **arquitectura de Skills en 2 capas optimizada para Ag
   - Contenedor de notificaciones toast Out-of-Band (`hx-swap-oob`) con auto-cierre.
 - **Listo para Docker y Producción**: [`Dockerfile`](./Dockerfile) multi-stage no-root, [`compose.yml`](./compose.yml) (PostgreSQL 16 + perfil opcional `async` con Redis para Huey), WhiteNoise con compresión Brotli y Gunicorn.
 - **Quality Gates Automatizados**: `pytest`, `pytest-django`, `ruff` (lint + format) y GitHub Actions CI.
-- **AI-Agent Ready de Bajo Consumo**: 6 skills activas en [`.agents/skills/`](./.agents/skills/) + 6 skills especializadas *on-demand* en [`.agents/skills-ondemand/`](./.agents/skills-ondemand/) (~76.7% menos tokens fijos de metadatos por turno frente a catálogos planos).
+- **AI-Agent Ready de Bajo Consumo**: 6 skills activas en [`.agents/skills/`](./.agents/skills/) + 7 skills especializadas *on-demand* en [`.agents/skills-ondemand/`](./.agents/skills-ondemand/) (~76.7% menos tokens fijos de metadatos por turno frente a catálogos planos).
 
 ---
 
@@ -55,12 +55,13 @@ django-starter-template/
 │   │   ├── django-testing-quality/
 │   │   ├── git-workflow/
 │   │   └── django-hypermedia-ui/
-│   └── skills-ondemand/            # 6 Skills especializadas (0 tokens por defecto)
+│   └── skills-ondemand/            # 7 Skills especializadas (0 tokens por defecto)
 │       ├── huey-patterns/          # Tareas asíncronas/crons con Huey + Redis
 │       ├── django-infrastructure/  # Docker, Gunicorn, Compose, WhiteNoise, CSP
 │       ├── django-admin-expert/    # Optimización N+1 y acciones en Django Admin
 │       ├── github-actions/         # CI/CD, branch policy, releases
 │       ├── i18n/                   # Catálogos .po/.mo y localización
+│       ├── reportlab-pdf/          # Generación asíncrona de PDFs con ReportLab
 │       └── systematic-debugging/   # Depuración en 4 fases (Root Cause First)
 ├── apps/
 │   ├── core/                       # Landing, demos HTMX y endpoint /health/
@@ -187,7 +188,7 @@ Este repositorio sigue una estructura modular de bajo consumo para asistentes co
 
 - [`AGENTES.md`](./AGENTES.md): Contrato principal del proyecto, reglas de seguridad anti-IDOR y Quality Gate obligatorio.
 - [`.agents/skills/`](./.agents/skills/): Solo **6 skills activas** (`django-architecture`, `django-models-migrations`, `django-views-forms-security`, `django-testing-quality`, `git-workflow` y `django-hypermedia-ui`), manteniendo el contexto base ligero en cada turno y cargando recetas/componentes desde `references/` únicamente bajo demanda.
-- [`.agents/skills-ondemand/`](./.agents/skills-ondemand/): **6 skills bajo demanda** (`huey-patterns`, `django-infrastructure`, `django-admin-expert`, `github-actions`, `i18n`, `systematic-debugging`) que consumen **0 tokens** hasta ser consultadas explícitamente.
+- [`.agents/skills-ondemand/`](./.agents/skills-ondemand/): **7 skills bajo demanda** (`huey-patterns`, `django-infrastructure`, `django-admin-expert`, `github-actions`, `i18n`, `reportlab-pdf`, `systematic-debugging`) que consumen **0 tokens** hasta ser consultadas explícitamente.
 
 ---
 

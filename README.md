@@ -37,7 +37,7 @@ Includes a **low-token 2-layer AI Agent skills architecture** designed to minimi
   - Out-of-Band (`hx-swap-oob`) toast notification container with auto-dismiss.
 - **Docker & Production Ready**: Multi-stage non-root [`Dockerfile`](./Dockerfile), [`compose.yml`](./compose.yml) (PostgreSQL 16 + optional `async` profile with Redis for Huey), WhiteNoise Brotli static compression, and Gunicorn.
 - **Automated Quality Gates**: `pytest`, `pytest-django`, `ruff` (lint + format), and GitHub Actions CI.
-- **Low-Token AI-Agent Ready**: 6 active skills in [`.agents/skills/`](./.agents/skills/) + 6 on-demand skills in [`.agents/skills-ondemand/`](./.agents/skills-ondemand/) (~76.7% fewer fixed metadata tokens per turn compared to flat skill catalogs).
+- **Low-Token AI-Agent Ready**: 6 active skills in [`.agents/skills/`](./.agents/skills/) + 7 on-demand skills in [`.agents/skills-ondemand/`](./.agents/skills-ondemand/) (~76.7% fewer fixed metadata tokens per turn compared to flat skill catalogs).
 
 ---
 
@@ -55,12 +55,13 @@ django-starter-template/
 │   │   ├── django-testing-quality/
 │   │   ├── git-workflow/
 │   │   └── django-hypermedia-ui/
-│   └── skills-ondemand/            # 6 specialized skills (0 tokens loaded by default)
+│   └── skills-ondemand/            # 7 specialized skills (0 tokens loaded by default)
 │       ├── huey-patterns/          # Async & scheduled jobs with Huey + Redis
 │       ├── django-infrastructure/  # Docker, Gunicorn, Compose, WhiteNoise, CSP
 │       ├── django-admin-expert/    # N+1-free Django Admin & atomic bulk actions
 │       ├── github-actions/         # CI/CD, branch policy, releases
 │       ├── i18n/                   # Translation catalogs (.po/.mo) & localization
+│       ├── reportlab-pdf/          # Server-side multi-page PDF exports with ReportLab
 │       └── systematic-debugging/   # Four-phase root-cause debugging
 ├── apps/
 │   ├── core/                       # Landing page, HTMX demos, and /health/ endpoint
@@ -187,7 +188,7 @@ This repository uses a token-efficient skill structure compatible with **Google 
 
 - [`AGENTES.md`](./AGENTES.md): Core architectural contract, anti-IDOR rules, and mandatory Quality Gate.
 - [`.agents/skills/`](./.agents/skills/): Only **6 active skills** (`django-architecture`, `django-models-migrations`, `django-views-forms-security`, `django-testing-quality`, `git-workflow`, and `django-hypermedia-ui`), keeping fixed prompt overhead minimal while loading recipes and component guides from `references/` on demand.
-- [`.agents/skills-ondemand/`](./.agents/skills-ondemand/): **6 on-demand skills** (`huey-patterns`, `django-infrastructure`, `django-admin-expert`, `github-actions`, `i18n`, `systematic-debugging`) costing **0 tokens** unless explicitly read.
+- [`.agents/skills-ondemand/`](./.agents/skills-ondemand/): **7 on-demand skills** (`huey-patterns`, `django-infrastructure`, `django-admin-expert`, `github-actions`, `i18n`, `reportlab-pdf`, `systematic-debugging`) costing **0 tokens** unless explicitly read.
 
 ---
 

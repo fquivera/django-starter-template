@@ -37,6 +37,7 @@ Read explicitly only when working on these specialized topics:
 - `django-admin-expert/SKILL.md` — Django Admin N+1 elimination, autocomplete, bulk actions, dynamic permissions
 - `github-actions/SKILL.md` — CI/CD workflows, CSS drift check, branch policy, releases
 - `i18n/SKILL.md` — Translation catalogs (`.po`/`.mo`), `makemessages`/`compilemessages`, locale formatting
+- `reportlab-pdf/SKILL.md` — Server-side multi-page PDF generation with ReportLab Platypus/Canvas and Huey
 - `systematic-debugging/SKILL.md` — Four-phase root-cause debugging methodology
 
 ## Feature Load Order

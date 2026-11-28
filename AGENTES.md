@@ -18,7 +18,7 @@ El proyecto implementa una arquitectura **Server-Driven Web Application**:
 
 ## 2. Arquitectura de Skills en 2 Capas (`.agents/`)
 
-Para minimizar el consumo de tokens de entrada por turno sin perder profundidad técnica, el repositorio usa **6 skills activas** auto-descubiertas y **6 skills on-demand** (0 tokens por defecto hasta que se lean explícitamente).
+Para minimizar el consumo de tokens de entrada por turno sin perder profundidad técnica, el repositorio usa **6 skills activas** auto-descubiertas y **7 skills on-demand** (0 tokens por defecto hasta que se lean explícitamente).
 
 ### Capa Activa (`.agents/skills/` — 6 Skills)
 
@@ -40,6 +40,7 @@ Leer explícitamente solo cuando la tarea involucre alguno de estos temas:
 - `.agents/skills-ondemand/django-admin-expert/SKILL.md`: Optimización de Django Admin (cero N+1, `autocomplete_fields`, acciones en lote atómicas).
 - `.agents/skills-ondemand/github-actions/SKILL.md`: Workflows de CI/CD, validación de CSS drift, política de ramas y releases.
 - `.agents/skills-ondemand/i18n/SKILL.md`: Extracción y compilación de catálogos `.po`/`.mo` (`makemessages`/`compilemessages`) y formato localizado.
+- `.agents/skills-ondemand/reportlab-pdf/SKILL.md`: Generación asíncrona de PDFs multipágina en servidor con ReportLab (Platypus/Canvas) y Huey.
 - `.agents/skills-ondemand/systematic-debugging/SKILL.md`: Metodología de depuración en 4 fases (*Root Cause First*).
 
 ---
