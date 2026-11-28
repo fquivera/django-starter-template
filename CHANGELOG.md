@@ -4,6 +4,12 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.3.3] - 2026-11-28
+
+### Added
+- Agregada nueva skill genérica bajo demanda `.agents/skills-ondemand/reportlab-pdf/SKILL.md` para generación asíncrona de PDFs multipágina en servidor con ReportLab (Platypus/Canvas) y Huey (`io.BytesIO`, `xml.sax.saxutils.escape`, `Decimal`, `NumberedCanvas`, descargas seguras anti-IDOR y checklist `pytest-django`).
+- Sincronizados los catálogos, conteos (`6` activas + `7` on-demand) y documentación en `.agents/skills/README.md`, `AGENTES.md`, `README.md`, `README.es.md` y `templates/pages/home.html`.
+
 ## [0.3.2] - 2026-11-26
 
 ### Added
@@ -66,6 +72,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Added
 - Lanzamiento inicial de la plantilla **Django + HTMX + DaisyUI + Alpine.js** (`6f5b69d`) con `uv`, settings divididos por entorno (`config/settings/`), `apps.users.User`, demos HTMX/OOB/modal, `pytest-django` y `ruff`.
 
+[0.3.3]: https://github.com/fquivera/django-starter-template/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/fquivera/django-starter-template/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/fquivera/django-starter-template/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/fquivera/django-starter-template/compare/v0.2.0...v0.3.0
