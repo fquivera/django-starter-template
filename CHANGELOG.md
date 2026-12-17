@@ -4,6 +4,12 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.3.4] - 2026-12-16
+
+### Security & Dependencies
+- Actualizado `django` de `5.2.19` a `5.2.20` (parche de seguridad de Django 5.2 LTS que corrige 7 CVEs: `CVE-2026-132092` [crítica], `CVE-2026-124827` [alta], `CVE-2026-132809`, `CVE-2026-127929`, `CVE-2026-119642`, `CVE-2026-125673` y `CVE-2026-115868`).
+- Actualizado `ruff` de `0.17.6` a `0.17.7` (correcciones de errores y mejoras del linter/formateador).
+
 ## [0.3.3] - 2026-11-28
 
 ### Added
@@ -72,6 +78,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Added
 - Lanzamiento inicial de la plantilla **Django + HTMX + DaisyUI + Alpine.js** (`6f5b69d`) con `uv`, settings divididos por entorno (`config/settings/`), `apps.users.User`, demos HTMX/OOB/modal, `pytest-django` y `ruff`.
 
+[0.3.4]: https://github.com/fquivera/django-starter-template/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/fquivera/django-starter-template/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/fquivera/django-starter-template/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/fquivera/django-starter-template/compare/v0.3.0...v0.3.1
